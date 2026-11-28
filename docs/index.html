@@ -157,7 +157,7 @@
             <li>Нажмите <strong>«Подключиться к ESP»</strong> - браузер покажет список COM-портов.</li>
         </ul>
 
-        <div class="section">3. Определение чипа и выбор варианта</div>
+                <div class="section">3. Определение чипа и выбор варианта</div>
         <ul>
             <li>
                 <strong>ESP32-S3</strong>:
@@ -165,8 +165,7 @@
                     <li><strong>Вариант 1</strong> - БЕЗ <code>плеера, дисплеев</code>: используется только то, что <strong> включено по умолчанию </strong></li>
                     <li><strong>Вариант 2</strong> - БЕЗ <code>дисплея ST7789</code>: используется <strong>дисплей tm1637 и плеер </strong> и то, что <strong> включено по умолчанию </strong></li>
                     <li><strong>Вариант 3</strong> - БЕЗ <code>дисплея TM1637</code>: используется <strong>дисплей st7789 и плеер </strong> и то, что <strong> включено по умолчанию </strong></li>
-					</li>
-				</ul>
+                </ul>
             </li>
             <li>
                 <strong>ESP32</strong>:
@@ -175,6 +174,27 @@
                     <li><strong>Вариант 2</strong> - будильник «Рассвет», режим «Закат», расписание, погода, LED-панель, бэкап настроек, информация о памяти, <strong>SD-карта с внешними эффектами формата .out</strong>.</li>
                 </ul>
             </li>
+        </ul>
+
+        <div class="section">3.1 Пины</div>
+        <p style="color:#d0d8e8; font-size:13px; margin:0 0 10px 0;">Распиновка для поддерживаемых платформ:</p>
+
+        <p style="margin:0 0 6px 0;"><strong style="color:#b8caff;">ESP32-WROOM</strong></p>
+        <ul>
+            <li>LED_PIN (13U), CLK_PIN (12U), MOSFET_PIN (33U), IR_RECEIVER_PIN (34U)</li>
+            <li>SD карта: SD_CS_PIN (5U), SD_SCK_PIN (18U), SD_MISO_PIN (19U), SD_MOSI_PIN (23U)</li>
+            <li>SD карта только физическая</li>
+        </ul>
+
+        <p style="margin:12px 0 6px 0;"><strong style="color:#b8caff;">ESP32-S3</strong></p>
+        <ul>
+            <li>LED_PIN (14U), CLK_PIN (13U), BTN_PIN (7U), MOSFET_PIN (6U), IR_RECEIVER (8U)</li>
+            <li>MP3_PLAYER: MP3_TX_PIN (17U), MP3_RX_PIN (16U)</li>
+            <li>RADIO: I2S_BCLK (39U), I2S_LRCK (40U), I2S_DOUT (41U)</li>
+            <li>TM1637: DIO (18U), CLK (21U)</li>
+            <li>ST7789: TFT_SCLK (12U), TFT_MOSI (11U), TFT_CS (10U), TFT_DC (9U), TFT_RST (5U), TFT_BL (4U)</li>
+            <li>SD карта: SD_CS_PIN (15U), SD_SCK_PIN (12U), SD_MOSI_PIN (11U), SD_MISO_PIN (2U)</li>
+            <li>SD карта: физическая и эмуляция в FS</li>
         </ul>
 
         <div class="section">4. Режим прошивки</div>
