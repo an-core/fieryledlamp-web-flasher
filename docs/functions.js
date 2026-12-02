@@ -730,7 +730,6 @@ flashBtn.onclick = async () => {
         try {
             if (typeof loader.hardReset === 'function') {
                 await loader.hardReset();
-                log('Hard reset выполнен');
             } else {
                 log('Метод hardReset недоступен, пробуем через DTR/RTS');
                 await transport.setDTR(false);
@@ -747,7 +746,7 @@ flashBtn.onclick = async () => {
 
         setProgress(100, '100%');
         showStatus('Прошивка успешно завершена!', 'success');
-        log('ESP перезагружается...');
+        log('Перезагрузите ESP');
 
         setTimeout(() => hideProgress(), 2000);
 
