@@ -163,7 +163,7 @@ const FIRMWARE_VARIANTS = {
         ],
     },
 	'ESP32_Lite': {
-        zipUrl: 'https://raw.githubusercontent.com/an-core/FieryLedLamp_mod/main/update/bin_for_web-flasher/bin_ESP32_VARIANT_lite.zip',
+        zipUrl: 'https://raw.githubusercontent.com/an-core/FieryLedLamp_mod/main/update/bin_for_web-flasher/bin_ESP32_VARIANT_Lite.zip',
         chipFamily: 'ESP32',
         description: 'ESP32 - Вариант Lite (Расписание, Погода, Бэкап, Информация о памяти, multi_matrix)',
         parts: [{
