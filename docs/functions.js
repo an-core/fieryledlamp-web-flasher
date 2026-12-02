@@ -103,7 +103,7 @@ const FIRMWARE_VARIANTS = {
     'ESP32_V1': {
         zipUrl: 'https://raw.githubusercontent.com/an-core/FieryLedLamp_mod/main/update/bin_for_web-flasher/bin_ESP32_VARIANT_1.zip',
         chipFamily: 'ESP32',
-        description: 'ESP32 - Вариант 1 (Рассвет, Закат, Расписание, Погода, Пульт, Бэкап, Информация о памяти)',
+        description: 'ESP32 - Вариант 1 (Рассвет, Закат, Расписание, Погода, Пульт, Бэкап, Информация о памяти, multi_matrix)',
         parts: [{
                 keywords: ['bootloader'],
                 address: 0x00001000,
@@ -134,7 +134,38 @@ const FIRMWARE_VARIANTS = {
     'ESP32_V2': {
         zipUrl: 'https://raw.githubusercontent.com/an-core/FieryLedLamp_mod/main/update/bin_for_web-flasher/bin_ESP32_VARIANT_2.zip',
         chipFamily: 'ESP32',
-        description: 'ESP32 - Вариант 2 (SD-карта, Рассвет, Закат, Расписание, Погода, Пульт, Бэкап, Информация о памяти)',
+        description: 'ESP32 - Вариант 2 (SD-карта, Рассвет, Закат, Расписание, Погода, Пульт, Бэкап, Информация о памяти, multi_matrix)',
+        parts: [{
+                keywords: ['bootloader'],
+                address: 0x00001000,
+                required: true
+            },
+            {
+                keywords: ['partitions'],
+                address: 0x00008000,
+                required: true
+            },
+            {
+                keywords: ['boot_app0'],
+                address: 0x0000E000,
+                required: false
+            },
+            {
+                keywords: ['firmware'],
+                address: 0x00010000,
+                required: true
+            },
+            {
+                keywords: ['littlefs'],
+                address: 0x00210000,
+                required: true
+            },
+        ],
+    },
+	'ESP32_Lite': {
+        zipUrl: 'https://raw.githubusercontent.com/an-core/FieryLedLamp_mod/main/update/bin_for_web-flasher/bin_ESP32_VARIANT_lite.zip',
+        chipFamily: 'ESP32',
+        description: 'ESP32 - Вариант Lite (Расписание, Погода, Бэкап, Информация о памяти, multi_matrix)',
         parts: [{
                 keywords: ['bootloader'],
                 address: 0x00001000,
