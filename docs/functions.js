@@ -7,6 +7,37 @@ import JSZip from 'https://cdn.jsdelivr.net/npm/jszip@3.10.1/+esm';
 const FETCH_TIMEOUT_MS = 60000;
 
 const FIRMWARE_VARIANTS = {
+    'ESP32-S3_Lite': {
+        zipUrl: 'https://raw.githubusercontent.com/an-core/FieryLedLamp_mod/main/update/bin_for_web-flasher/bin_ESP32-S3_VARIANT_Lite.zip',
+        chipFamily: 'ESP32-S3',
+        description: 'ESP32-S3 - Вариант Lite (облегчённый базовый: без кнопки, пульта, SD)',
+        parts: [{
+                keywords: ['bootloader'],
+                address: 0x00000000,
+                required: true
+            },
+            {
+                keywords: ['partitions'],
+                address: 0x00008000,
+                required: true
+            },
+            {
+                keywords: ['boot_app0'],
+                address: 0x0000E000,
+                required: false
+            },
+            {
+                keywords: ['firmware'],
+                address: 0x00010000,
+                required: true
+            },
+            {
+                keywords: ['littlefs'],
+                address: 0x00C90000,
+                required: true
+            },
+        ],
+    },
     'ESP32-S3_V1': {
         zipUrl: 'https://raw.githubusercontent.com/an-core/FieryLedLamp_mod/main/update/bin_for_web-flasher/bin_ESP32-S3_VARIANT_1.zip',
         chipFamily: 'ESP32-S3',
