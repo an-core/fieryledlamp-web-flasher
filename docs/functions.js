@@ -10,7 +10,7 @@ const FIRMWARE_VARIANTS = {
     'ESP32-S3_Lite': {
         zipUrl: 'https://raw.githubusercontent.com/an-core/FieryLedLamp_mod/main/update/bin_for_web-flasher/bin_ESP32-S3_VARIANT_Lite.zip',
         chipFamily: 'ESP32-S3',
-        description: 'ESP32-S3 - Вариант Lite (облегчённый базовый: без кнопки, пульта, SD, Multilamp)',
+        description: 'ESP32-S3 - Вариант Lite (НЕ используется: кнопка, пульт, sd (эффекты .out), multilamp, будильник Рассвет, режим Закат)',
         parts: [{
                 keywords: ['bootloader'],
                 address: 0x00000000,
@@ -38,6 +38,7 @@ const FIRMWARE_VARIANTS = {
             },
         ],
     },
+	
     'ESP32-S3_V1': {
         zipUrl: 'https://raw.githubusercontent.com/an-core/FieryLedLamp_mod/main/update/bin_for_web-flasher/bin_ESP32-S3_VARIANT_1.zip',
         chipFamily: 'ESP32-S3',
@@ -69,10 +70,11 @@ const FIRMWARE_VARIANTS = {
             },
         ],
     },
+
     'ESP32-S3_V2': {
         zipUrl: 'https://raw.githubusercontent.com/an-core/FieryLedLamp_mod/main/update/bin_for_web-flasher/bin_ESP32-S3_VARIANT_2.zip',
         chipFamily: 'ESP32-S3',
-        description: 'ESP32-S3 - Вариант 2 (с плеером и tm1637 + базовые опции)',
+        description: 'ESP32-S3 - Вариант 2 (с mp3 и tm1637 + базовые опции)',
         parts: [{
                 keywords: ['bootloader'],
                 address: 0x00000000,
@@ -100,10 +102,11 @@ const FIRMWARE_VARIANTS = {
             },
         ],
     },
-	'ESP32-S3_V3': {
+
+    'ESP32-S3_V3': {
         zipUrl: 'https://raw.githubusercontent.com/an-core/FieryLedLamp_mod/main/update/bin_for_web-flasher/bin_ESP32-S3_VARIANT_3.zip',
         chipFamily: 'ESP32-S3',
-        description: 'ESP32-S3 - Вариант 3 (с плеером и st7789 + базовые опции)',
+        description: 'ESP32-S3 - Вариант 3 (с mp3 и st7789 + базовые опции)',
         parts: [{
                 keywords: ['bootloader'],
                 address: 0x00000000,
@@ -131,10 +134,11 @@ const FIRMWARE_VARIANTS = {
             },
         ],
     },
-    'ESP32_V1': {
-        zipUrl: 'https://raw.githubusercontent.com/an-core/FieryLedLamp_mod/main/update/bin_for_web-flasher/bin_ESP32_VARIANT_1.zip',
+
+    'ESP32_Lite_1': {
+        zipUrl: 'https://raw.githubusercontent.com/an-core/FieryLedLamp_mod/main/update/bin_for_web-flasher/bin_ESP32_VARIANT_Lite_1.zip',
         chipFamily: 'ESP32',
-        description: 'ESP32 - Вариант 1 (Рассвет, Закат, Расписание, Погода, Пульт, Бэкап настроек, Информация о памяти, multi_matrix)',
+        description: 'ESP32 - Вариант Lite_1 (Расписание, Погода, LED Панель)',
         parts: [{
                 keywords: ['bootloader'],
                 address: 0x00001000,
@@ -162,10 +166,43 @@ const FIRMWARE_VARIANTS = {
             },
         ],
     },
+
+    'ESP32_Lite_2': {
+        zipUrl: 'https://raw.githubusercontent.com/an-core/FieryLedLamp_mod/main/update/bin_for_web-flasher/bin_ESP32_VARIANT_Lite_2.zip',
+        chipFamily: 'ESP32',
+        description: 'ESP32 - Вариант Lite_2 (Расписание, Погода, Информация о памяти, LED Панель, multi_matrix)',
+        parts: [{
+                keywords: ['bootloader'],
+                address: 0x00001000,
+                required: true
+            },
+            {
+                keywords: ['partitions'],
+                address: 0x00008000,
+                required: true
+            },
+            {
+                keywords: ['boot_app0'],
+                address: 0x0000E000,
+                required: false
+            },
+            {
+                keywords: ['firmware'],
+                address: 0x00010000,
+                required: true
+            },
+            {
+                keywords: ['littlefs'],
+                address: 0x00210000,
+                required: true
+            },
+        ],
+    },
+
     'ESP32_V2': {
         zipUrl: 'https://raw.githubusercontent.com/an-core/FieryLedLamp_mod/main/update/bin_for_web-flasher/bin_ESP32_VARIANT_2.zip',
         chipFamily: 'ESP32',
-        description: 'ESP32 - Вариант 2 (SD-карта, Рассвет, Закат, Расписание, Погода, Пульт, Бэкап настроек, Информация о памяти, multi_matrix)',
+        description: 'ESP32 - Вариант 2 (Рассвет, Закат, Расписание, Погода, Пульт, Бэкап настроек, Информация о памяти, LED Панель, multi_matrix)',
         parts: [{
                 keywords: ['bootloader'],
                 address: 0x00001000,
@@ -193,10 +230,11 @@ const FIRMWARE_VARIANTS = {
             },
         ],
     },
-	'ESP32_Lite': {
-        zipUrl: 'https://raw.githubusercontent.com/an-core/FieryLedLamp_mod/main/update/bin_for_web-flasher/bin_ESP32_VARIANT_Lite.zip',
+
+    'ESP32_V3': {
+        zipUrl: 'https://raw.githubusercontent.com/an-core/FieryLedLamp_mod/main/update/bin_for_web-flasher/bin_ESP32_VARIANT_3.zip',
         chipFamily: 'ESP32',
-        description: 'ESP32 - Вариант Lite (Расписание, Погода, Информация о памяти, multi_matrix)',
+        description: 'ESP32 - Вариант 3 (SD-карта, Рассвет, Закат, Расписание, Погода, Пульт, Бэкап настроек, Информация о памяти, LED Панель, multi_matrix)',
         parts: [{
                 keywords: ['bootloader'],
                 address: 0x00001000,
