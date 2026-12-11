@@ -10,7 +10,7 @@ const FIRMWARE_VARIANTS = {
     'ESP32-S3_Lite': {
         zipUrl: 'https://raw.githubusercontent.com/an-core/FieryLedLamp_mod/main/update/bin_for_web-flasher/bin_ESP32-S3_VARIANT_Lite.zip',
         chipFamily: 'ESP32-S3',
-        description: 'ESP32-S3 - Вариант Lite (НЕ используется: кнопка, пульт, sd (эффекты .out), multilamp, будильник Рассвет, режим Закат)',
+        description: 'ESP32-S3 - Вариант Lite (НЕ используется: кнопка, пульт, sd (эффекты .out), режим Мультилампа, будильник Рассвет, режим Закат)',
         parts: [{
                 keywords: ['bootloader'],
                 address: 0x00000000,
@@ -74,7 +74,7 @@ const FIRMWARE_VARIANTS = {
     'ESP32-S3_V2': {
         zipUrl: 'https://raw.githubusercontent.com/an-core/FieryLedLamp_mod/main/update/bin_for_web-flasher/bin_ESP32-S3_VARIANT_2.zip',
         chipFamily: 'ESP32-S3',
-        description: 'ESP32-S3 - Вариант 2 (с mp3 и tm1637 + базовые опции)',
+        description: 'ESP32-S3 - Вариант 2 (с плеером и дисплеем TM1637 + базовые опции)',
         parts: [{
                 keywords: ['bootloader'],
                 address: 0x00000000,
@@ -106,7 +106,7 @@ const FIRMWARE_VARIANTS = {
     'ESP32-S3_V3': {
         zipUrl: 'https://raw.githubusercontent.com/an-core/FieryLedLamp_mod/main/update/bin_for_web-flasher/bin_ESP32-S3_VARIANT_3.zip',
         chipFamily: 'ESP32-S3',
-        description: 'ESP32-S3 - Вариант 3 (с mp3 и st7789 + базовые опции)',
+        description: 'ESP32-S3 - Вариант 3 (с плеером и дисплеем ST7789 + базовые опции)',
         parts: [{
                 keywords: ['bootloader'],
                 address: 0x00000000,
