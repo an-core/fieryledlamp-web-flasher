@@ -376,22 +376,22 @@ function findFileInZip(zip, keywords) {
 }
 
 function log(msg) {
-  const now = new Date();
-  const time = now.toTimeString().substr(0, 8);
-  const div = document.createElement('div');
-  div.textContent = `[${time}] ${msg}`;
+    const now = new Date();
+    const time = now.toTimeString().substr(0, 8);
+    const div = document.createElement('div');
+    div.textContent = `[${time}] ${msg}`;
 
-  const m = String(msg).toLowerCase();
-  if (m.includes('ошибка') || m.includes('error') || m.includes('failed')) {
-    div.className = 'log-error';
-  } else if (m.includes('успешно') || m.includes('готово') || m.includes('success')) {
-    div.className = 'log-ok';
-  } else if (m.includes('внимание') || m.includes('warning') || m.includes('⚠')) {
-    div.className = 'log-warn';
-  }
+    const m = String(msg).toLowerCase();
+    if (m.includes('ошибка') || m.includes('error') || m.includes('failed')) {
+        div.className = 'log-error';
+    } else if (m.includes('успешно') || m.includes('готово') || m.includes('success')) {
+        div.className = 'log-ok';
+    } else if (m.includes('внимание') || m.includes('warning') || m.includes('⚠')) {
+        div.className = 'log-warn';
+    }
 
-  logEl.appendChild(div);
-  logEl.scrollTop = logEl.scrollHeight;
+    logEl.appendChild(div);
+    logEl.scrollTop = logEl.scrollHeight;
 }
 
 function showStatus(msg, type) {
@@ -637,13 +637,15 @@ connectBtn.onclick = async () => {
             lockAllSteps();
         }
     } catch (e) {
-        log('Ошибка подключения: ' + e.message);
-        showStatus('Ошибка подключения: ' + e.message, 'error');
+        if (e.name === 'NotFoundError' || e.name === 'AbortError') {
+            log('Порт не выбран');
+            showStatus('Порт не выбран', 'warning');
+        } else {
+            log('Ошибка подключения: ' + e.message);
+            showStatus('Ошибка подключения: ' + e.message, 'error');
+        }
         await safeClosePort();
         lockAllSteps();
-    } finally {
-        isConnecting = false;
-        if (!loader) connectBtn.disabled = false;
     }
 };
 
@@ -789,7 +791,7 @@ flashBtn.onclick = async () => {
             log('Полная очистка Flash перед прошивкой...');
         }
 
-log('Начало прошивки...');
+        log('Начало прошивки...');
         showStatus('Прошивка... Не отключайте USB!', 'warning');
 
         await loader.writeFlash({
