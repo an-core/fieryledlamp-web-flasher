@@ -774,13 +774,13 @@ flashBtn.onclick = async () => {
             connectBtn.disabled = false;
             return;
         }
-
-        log('Начало прошивки...');
-        showStatus('Прошивка... Не отключайте USB!', 'warning');
 		
 		if (FLASH_OPTIONS.eraseAll) {
             log('Полная очистка Flash перед прошивкой...');
         }
+		
+		 log('Начало прошивки...');
+        showStatus('Прошивка... Не отключайте USB!', 'warning');
 
         await loader.writeFlash({
             fileArray: fileArray,
