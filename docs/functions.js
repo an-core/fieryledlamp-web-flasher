@@ -38,7 +38,7 @@ const FIRMWARE_VARIANTS = {
             },
         ],
     },
-	
+
     'ESP32-S3_V1': {
         zipUrl: 'https://raw.githubusercontent.com/an-core/FieryLedLamp_mod/main/update/bin_for_web-flasher/bin_ESP32-S3_VARIANT_1.zip',
         chipFamily: 'ESP32-S3',
@@ -774,12 +774,12 @@ flashBtn.onclick = async () => {
             connectBtn.disabled = false;
             return;
         }
-		
-		if (FLASH_OPTIONS.eraseAll) {
+
+        if (FLASH_OPTIONS.eraseAll) {
             log('Полная очистка Flash перед прошивкой...');
         }
-		
-		 log('Начало прошивки...');
+
+log('Начало прошивки...');
         showStatus('Прошивка... Не отключайте USB!', 'warning');
 
         await loader.writeFlash({
@@ -801,18 +801,11 @@ flashBtn.onclick = async () => {
         log('Прошивка успешно завершена!');
 
         try {
-            if (typeof loader.hardReset === 'function') {
-                await loader.hardReset();
-            } else {
-                log('Метод hardReset недоступен, пробуем через DTR/RTS');
-                await transport.setDTR(false);
-                await transport.setRTS(true);
-                await new Promise(r => setTimeout(r, 100));
-                await transport.setDTR(true);
-                await transport.setRTS(false);
-                await new Promise(r => setTimeout(r, 100));
-                await transport.setDTR(false);
-            }
+            await transport.setDTR(false);
+            await transport.setRTS(true);
+            await new Promise(r => setTimeout(r, 100));
+            await transport.setRTS(false);
+            await new Promise(r => setTimeout(r, 100));
         } catch (e) {
             log('Ошибка сброса: ' + e.message);
         }
