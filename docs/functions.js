@@ -304,7 +304,7 @@ const FLASH_OPTIONS = {
     flashSize: 'keep',
     flashMode: 'keep',
     flashFreq: 'keep',
-    eraseAll: false,
+    eraseAll: true,
     compress: true,
 };
 
@@ -777,6 +777,10 @@ flashBtn.onclick = async () => {
 
         log('Начало прошивки...');
         showStatus('Прошивка... Не отключайте USB!', 'warning');
+		
+		if (FLASH_OPTIONS.eraseAll) {
+            log('Полная очистка Flash перед прошивкой...');
+        }
 
         await loader.writeFlash({
             fileArray: fileArray,
