@@ -674,6 +674,55 @@ button:disabled {
     color: #ffcc88;
 }
 
+/* Контейнер журнала */
+#log {
+  max-height: 260px;              /* или сколько нужно */
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 10px 12px;
+  background: #0d1117;
+  border: 1px solid #30363d;
+  border-radius: 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #c9d1d9;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: #484f58 #0d1117;
+}
+
+#log::-webkit-scrollbar {
+  width: 10px;
+}
+
+#log::-webkit-scrollbar-track {
+  background: #0d1117;
+  border-radius: 10px;
+}
+
+#log::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #484f58, #30363d);
+  border-radius: 10px;
+  border: 2px solid #0d1117;
+}
+
+#log::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #6e7681, #484f58);
+}
+
+#log::-webkit-scrollbar-thumb:active {
+  background: #8b949e;
+}
+
+#log::-webkit-scrollbar-corner {
+  background: #0d1117;
+}
+
+#log .log-error { color: #ff7b72; }
+#log .log-ok    { color: #3fb950; }
+#log .log-warn  { color: #d29922; }
+
 .detected-info {
     background: rgb(99 106 137 / 15%);
     border: 1px solid #2d3455;
