@@ -317,8 +317,7 @@ let detectedChip = null;
 let useMishanya = false;
 let isFlashing = false;
 let isConnecting = false;
-        let lastProgressUpdate = 0;
-        const PROGRESS_THROTTLE_MS = 100;
+let lastProgressUpdate = 0;
 
 const logEl = document.getElementById('log');
 const statusEl = document.getElementById('status');
@@ -805,10 +804,10 @@ flashBtn.onclick = async () => {
             log('Полная очистка Flash перед прошивкой...');
         }
 
-                log('Начало прошивки...');
+                        log('Начало прошивки...');
         showStatus('Прошивка... Не отключайте USB!', 'warning');
 
-               const FLASH_IDLE_TIMEOUT_MS = 60000;
+        const FLASH_IDLE_TIMEOUT_MS = 60000;
         let flashTimeoutId = null;
         let lastProgressUpdate = 0;
         const PROGRESS_THROTTLE_MS = 100;
@@ -817,7 +816,7 @@ flashBtn.onclick = async () => {
             if (flashTimeoutId) clearTimeout(flashTimeoutId);
             flashTimeoutId = setTimeout(() => {
                 log('⚠ Таймаут: нет прогресса 60 с, принудительное закрытие порта');
-                showStatus('Таймаут прошивки — нет прогресса 60 с', 'error');
+                showStatus('Таймаут прошивки - нет прогресса 60 с', 'error');
                 safeClosePort();
             }, FLASH_IDLE_TIMEOUT_MS);
         };
@@ -845,34 +844,6 @@ flashBtn.onclick = async () => {
                     const currentName = fileNames[fileIndex] || 'файл';
                     showStatus('Запись ' + currentName + '...', 'info');
                 },
-            });
-        } finally {
-            if (flashTimeoutId) clearTimeout(flashTimeoutId);
-        }
-
-        resetFlashWatchdog();
-
-        try {
-            await loader.writeFlash({
-                fileArray: fileArray,
-                flashSize: FLASH_OPTIONS.flashSize,
-                flashMode: FLASH_OPTIONS.flashMode,
-                flashFreq: FLASH_OPTIONS.flashFreq,
-                eraseAll: FLASH_OPTIONS.eraseAll,
-                compress: FLASH_OPTIONS.compress,
-
-                            reportProgress: (fileIndex, written, total) => {
-                resetFlashWatchdog();
-
-                const now = Date.now();
-                if (now - lastProgressUpdate < PROGRESS_THROTTLE_MS) return;
-                lastProgressUpdate = now;
-
-                const percent = Math.round(written / total * 100);
-                setProgress(percent, percent + '%');
-                const currentName = fileNames[fileIndex] || 'файл';
-                showStatus('Запись ' + currentName + '...', 'info');
-            },
             });
         } finally {
             if (flashTimeoutId) clearTimeout(flashTimeoutId);
