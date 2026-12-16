@@ -791,24 +791,44 @@ flashBtn.onclick = async () => {
             log('Полная очистка Flash перед прошивкой...');
         }
 
-        log('Начало прошивки...');
+                log('Начало прошивки...');
         showStatus('Прошивка... Не отключайте USB!', 'warning');
 
-        await loader.writeFlash({
-            fileArray: fileArray,
-            flashSize: FLASH_OPTIONS.flashSize,
-            flashMode: FLASH_OPTIONS.flashMode,
-            flashFreq: FLASH_OPTIONS.flashFreq,
-            eraseAll: FLASH_OPTIONS.eraseAll,
-            compress: FLASH_OPTIONS.compress,
+        const FLASH_IDLE_TIMEOUT_MS = 60000;
+        let flashTimeoutId = null;
 
-            reportProgress: (fileIndex, written, total) => {
-                const percent = Math.round(written / total * 100);
-                setProgress(percent, percent + '%');
-                const currentName = fileNames[fileIndex] || 'файл';
-                showStatus('Запись ' + currentName + '...', 'info');
-            },
-        });
+        const resetFlashWatchdog = () => {
+            if (flashTimeoutId) clearTimeout(flashTimeoutId);
+            flashTimeoutId = setTimeout(() => {
+                log('⚠ Таймаут: нет прогресса 60 с, принудительное закрытие порта');
+                showStatus('Таймаут прошивки - нет прогресса 60 с', 'error');
+                safeClosePort();
+            }, FLASH_IDLE_TIMEOUT_MS);
+        };
+
+        resetFlashWatchdog();
+
+        try {
+            await loader.writeFlash({
+                fileArray: fileArray,
+                flashSize: FLASH_OPTIONS.flashSize,
+                flashMode: FLASH_OPTIONS.flashMode,
+                flashFreq: FLASH_OPTIONS.flashFreq,
+                eraseAll: FLASH_OPTIONS.eraseAll,
+                compress: FLASH_OPTIONS.compress,
+
+                reportProgress: (fileIndex, written, total) => {
+                    resetFlashWatchdog();
+
+                    const percent = Math.round(written / total * 100);
+                    setProgress(percent, percent + '%');
+                    const currentName = fileNames[fileIndex] || 'файл';
+                    showStatus('Запись ' + currentName + '...', 'info');
+                },
+            });
+        } finally {
+            if (flashTimeoutId) clearTimeout(flashTimeoutId);
+        }
 
         log('Прошивка успешно завершена!');
 
