@@ -456,6 +456,11 @@ async function safeClosePort() {
     transport = null;
     port = null;
     loader = null;
+	
+	isFlashing = false;
+    isConnecting = false;
+    flashBtn.disabled = false;
+    connectBtn.disabled = false;
 }
 
 function setupModal(modalEl, openBtnId, closeBtnIds) {
@@ -1002,8 +1007,7 @@ async function refreshDevicePresence() {
 
     try {
         const ports = await navigator.serial.getPorts();
-
-        // Если у браузера нет разрешений — портов не будет
+		
         if (ports.length === 0) {
             deviceConnected = false;
             updateConnectButtonState();
@@ -1038,7 +1042,8 @@ async function refreshDevicePresence() {
         console.error('[WebSerial] ошибка проверки портов:', e);
         deviceConnected = false;
     }
-
+    isFlashing = false;
+    isConnecting = false;
     updateConnectButtonState();
 }
 
