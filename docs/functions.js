@@ -1,8 +1,5 @@
-import {
-    ESPLoader,
-    Transport
-} from 'https://unpkg.com/esptool-js@0.4.5/bundle.js';
-import JSZip from 'https://cdn.jsdelivr.net/npm/jszip@3.10.1/+esm';
+const { ESPLoader, Transport } = await import('https://cdn.jsdelivr.net/npm/esptool-js@0.4.5/bundle.js');
+const JSZip = (await import('https://cdn.jsdelivr.net/npm/jszip@3.10.1/+esm')).default;
 
 const FETCH_TIMEOUT_MS = 60000;
 
@@ -653,7 +650,6 @@ connectBtn.onclick = async () => {
             log('Неизвестный чип: ' + chip);
             showStatus('Неизвестный чип: ' + chip, 'error');
             await safeClosePort();
-            lockAllSteps();
         }
     } catch (e) {
         if (e.name === 'NotFoundError' || e.name === 'AbortError') {
@@ -664,7 +660,12 @@ connectBtn.onclick = async () => {
             showStatus('Ошибка подключения: ' + e.message, 'error');
         }
         await safeClosePort();
-        lockAllSteps();
+    } finally {
+        isConnecting = false;
+        connectBtn.disabled = false;
+        if (!loader) {
+            lockAllSteps();
+        }
     }
 };
 
