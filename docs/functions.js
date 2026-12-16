@@ -317,6 +317,8 @@ let detectedChip = null;
 let useMishanya = false;
 let isFlashing = false;
 let isConnecting = false;
+        let lastProgressUpdate = 0;
+        const PROGRESS_THROTTLE_MS = 100;
 
 const logEl = document.getElementById('log');
 const statusEl = document.getElementById('status');
@@ -389,6 +391,9 @@ function log(msg) {
     } else if (m.includes('внимание') || m.includes('warning') || m.includes('⚠')) {
         div.className = 'log-warn';
     }
+	if (logEl.children.length > 500) {
+        logEl.removeChild(logEl.firstChild);
+    }
 
     logEl.appendChild(div);
     logEl.scrollTop = logEl.scrollHeight;
@@ -407,6 +412,16 @@ function setProgress(percent, text) {
 
 function hideProgress() {
     progressBarOuter.classList.remove('active');
+}
+
+function arrayBufferToBinaryString(buffer) {
+    const bytes = new Uint8Array(buffer);
+    const chunkSize = 0x8000;
+    let result = '';
+    for (let i = 0; i < bytes.length; i += chunkSize) {
+        result += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
+    }
+    return result;
 }
 
 function formatSize(bytes) {
@@ -767,9 +782,8 @@ flashBtn.onclick = async () => {
                 }
             }
 
-            const arrayBuffer = await file.async('arraybuffer');
-            const binaryString = Array.from(new Uint8Array(arrayBuffer))
-                .map(b => String.fromCharCode(b)).join('');
+                        const arrayBuffer = await file.async('arraybuffer');
+            const binaryString = arrayBufferToBinaryString(arrayBuffer);
 
             fileArray.push({
                 data: binaryString,
@@ -794,14 +808,16 @@ flashBtn.onclick = async () => {
                 log('Начало прошивки...');
         showStatus('Прошивка... Не отключайте USB!', 'warning');
 
-        const FLASH_IDLE_TIMEOUT_MS = 60000;
+               const FLASH_IDLE_TIMEOUT_MS = 60000;
         let flashTimeoutId = null;
+        let lastProgressUpdate = 0;
+        const PROGRESS_THROTTLE_MS = 100;
 
         const resetFlashWatchdog = () => {
             if (flashTimeoutId) clearTimeout(flashTimeoutId);
             flashTimeoutId = setTimeout(() => {
                 log('⚠ Таймаут: нет прогресса 60 с, принудительное закрытие порта');
-                showStatus('Таймаут прошивки - нет прогресса 60 с', 'error');
+                showStatus('Таймаут прошивки — нет прогресса 60 с', 'error');
                 safeClosePort();
             }, FLASH_IDLE_TIMEOUT_MS);
         };
@@ -820,11 +836,43 @@ flashBtn.onclick = async () => {
                 reportProgress: (fileIndex, written, total) => {
                     resetFlashWatchdog();
 
+                    const now = Date.now();
+                    if (now - lastProgressUpdate < PROGRESS_THROTTLE_MS) return;
+                    lastProgressUpdate = now;
+
                     const percent = Math.round(written / total * 100);
                     setProgress(percent, percent + '%');
                     const currentName = fileNames[fileIndex] || 'файл';
                     showStatus('Запись ' + currentName + '...', 'info');
                 },
+            });
+        } finally {
+            if (flashTimeoutId) clearTimeout(flashTimeoutId);
+        }
+
+        resetFlashWatchdog();
+
+        try {
+            await loader.writeFlash({
+                fileArray: fileArray,
+                flashSize: FLASH_OPTIONS.flashSize,
+                flashMode: FLASH_OPTIONS.flashMode,
+                flashFreq: FLASH_OPTIONS.flashFreq,
+                eraseAll: FLASH_OPTIONS.eraseAll,
+                compress: FLASH_OPTIONS.compress,
+
+                            reportProgress: (fileIndex, written, total) => {
+                resetFlashWatchdog();
+
+                const now = Date.now();
+                if (now - lastProgressUpdate < PROGRESS_THROTTLE_MS) return;
+                lastProgressUpdate = now;
+
+                const percent = Math.round(written / total * 100);
+                setProgress(percent, percent + '%');
+                const currentName = fileNames[fileIndex] || 'файл';
+                showStatus('Запись ' + currentName + '...', 'info');
+            },
             });
         } finally {
             if (flashTimeoutId) clearTimeout(flashTimeoutId);
