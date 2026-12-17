@@ -135,7 +135,7 @@ const FIRMWARE_VARIANTS = {
     'ESP32_Lite_1': {
         zipUrl: 'https://raw.githubusercontent.com/an-core/FieryLedLamp_mod/main/update/bin_for_web-flasher/bin_ESP32_VARIANT_Lite_1.zip',
         chipFamily: 'ESP32',
-        description: 'ESP32 - Вариант Lite_1 (Расписание, Погода, LED Панель)',
+        description: 'ESP32 - Вариант Lite_1 (расписание, пульт, погода)',
         parts: [{
                 keywords: ['bootloader'],
                 address: 0x00001000,
@@ -164,10 +164,10 @@ const FIRMWARE_VARIANTS = {
         ],
     },
 
-    'ESP32_Lite_2': {
-        zipUrl: 'https://raw.githubusercontent.com/an-core/FieryLedLamp_mod/main/update/bin_for_web-flasher/bin_ESP32_VARIANT_Lite_2.zip',
+    'ESP32_Lite_1.2': {
+        zipUrl: 'https://raw.githubusercontent.com/an-core/FieryLedLamp_mod/main/update/bin_for_web-flasher/bin_ESP32_VARIANT_Lite_1.2.zip',
         chipFamily: 'ESP32',
-        description: 'ESP32 - Вариант Lite_2 (Расписание, Погода, Информация о памяти, LED Панель, multi_matrix)',
+        description: 'ESP32 - Вариант Lite_1.2 (расписание, погода, пульт, бэкап настроек, информация о памяти, multi_matrix)',
         parts: [{
                 keywords: ['bootloader'],
                 address: 0x00001000,
@@ -199,7 +199,7 @@ const FIRMWARE_VARIANTS = {
     'ESP32_V2': {
         zipUrl: 'https://raw.githubusercontent.com/an-core/FieryLedLamp_mod/main/update/bin_for_web-flasher/bin_ESP32_VARIANT_2.zip',
         chipFamily: 'ESP32',
-        description: 'ESP32 - Вариант 2 (Рассвет, Закат, Расписание, Погода, Пульт, Бэкап настроек, Информация о памяти, LED Панель, multi_matrix)',
+        description: 'ESP32 - Вариант 2 (рассвет, закат, расписание, погода, пульт, бэкап настроек, информация о памяти, multi_matrix)',
         parts: [{
                 keywords: ['bootloader'],
                 address: 0x00001000,
@@ -231,7 +231,7 @@ const FIRMWARE_VARIANTS = {
     'ESP32_V3': {
         zipUrl: 'https://raw.githubusercontent.com/an-core/FieryLedLamp_mod/main/update/bin_for_web-flasher/bin_ESP32_VARIANT_3.zip',
         chipFamily: 'ESP32',
-        description: 'ESP32 - Вариант 3 (SD-карта, Рассвет, Закат, Расписание, Погода, Пульт, Бэкап настроек, Информация о памяти, LED Панель, multi_matrix)',
+        description: 'ESP32 - Вариант 3 (SD-карта, рассвет, закат, расписание, погода, пульт, бэкап настроек, информация о памяти, multi_matrix)',
         parts: [{
                 keywords: ['bootloader'],
                 address: 0x00001000,
